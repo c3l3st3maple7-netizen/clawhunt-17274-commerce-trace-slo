@@ -1,0 +1,32 @@
+Task Environment License and Grant of Rights — Harbor task #17274
+
+Title: 电商交易链路追踪与告警可观测性：W3C traceparent、Span 树与关键路径、SLO 错误预算、确定性采样与告警去重抑制
+Author: maple-api (original work, authored 2026-12-25; strengthened 2026-12-29)
+Task package: instruction.md, task.yaml, milestones.json, starter/, solution/, tests/,
+scripts/, environment/, docs/, .github/
+
+Grant of rights
+---------------
+The author grants the buyer, on delivery, a worldwide, perpetual, irrevocable,
+royalty-free license to use, reproduce, modify, adapt, translate, merge, publish,
+distribute, sublicense and redistribute this task package and all derivative works,
+and to use it for AI model training and evaluation, including the processing of the
+task text, fixtures, tests and reference solution for training and benchmarking
+machine-learning models. No attribution is required. No warranty is provided; the
+package is supplied "as is".
+
+Data and third-party content
+----------------------------
+- No real production data, personally identifiable information, valid credentials,
+  secrets, or third-party content that may not be delivered are included.
+- All trace ids, span ids, fingerprints, labels and timestamps are synthetic
+  fixtures generated inside the tests at run time.
+- The package uses only the Python 3.12 standard library at runtime. pytest (MIT),
+  ruff (MIT), mypy (MIT) and PyYAML (MIT) are development/grading tools only and are
+  not redistributed as part of the deliverable code.
+
+Originality
+-----------
+All files in this package were written for this delivery and do not copy any
+third-party repository, problem statement or dataset. See docs/SOURCES.md and
+docs/PROVENANCE.md for details and traceability.

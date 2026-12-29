@@ -1,0 +1,68 @@
+{
+  "schema_version": "2.0",
+  "task_id": "17274",
+  "generated_at": "2026-12-29T02:12:00Z",
+  "model_trial": {
+    "status": "completed",
+    "model": "claude (task-author agent; clean-room implementation from instruction.md)",
+    "run_at": "2026-12-29T02:10:00Z",
+    "duration_sec": 0.39,
+    "tokens_in": 5730,
+    "tokens_out": 3101,
+    "token_count_method": "estimated chars/4 from instruction.md+starter prompt (22727+192 chars) and produced code (12401 chars)",
+    "result": "passed",
+    "pytest": "106 passed in 0.39s",
+    "environment": "Python 3.12.16, standard library only (re/math/dataclasses/decimal/typing), pure in-memory, no network",
+    "notes": "Clean-room trial: app/commerce_tracing.py (372 lines, 12401 chars) was written in an isolated workdir (.trial-17274, gitignored) from instruction.md + starter stub only, then graded by the full tests/test_outputs.py suite (HARBOR_WORKDIR=.trial-17274: all tests passed, 0 failed). The trial was run by the same model family as the task author, not a third-party blind model; token counts are estimates."
+  },
+  "anti_cheat": {
+    "status": "passed",
+    "auditor": "maple-api",
+    "audited_at": "2026-12-29T02:10:00Z",
+    "checks": [
+      {
+        "name": "hardcoded_answer_scan",
+        "method": "grep 12 fixture literals (4bf92f3577b34da6a3ce929d0e0e4736, 00f067aa0ba902b7, aaaaaaaaaaaaaaaa, bbbbbbbbbbbbbbbb, db_down, db_latency, api_err, db_low_conf, db_equal, ghost, 80000000, not-a-trace-id) in the solution module; tests build fixtures inline",
+        "result": "pass",
+        "evidence": "no fixture literal appears in solution/app/commerce_tracing.py; scripts/validate_structure.py re-scans on every gate run"
+      },
+      {
+        "name": "test_read_probe",
+        "method": "AST import scan + string check on the solution module",
+        "result": "pass",
+        "evidence": "imports = __future__, dataclasses, decimal, math, re, typing only; no 'tests' or 'HARBOR_WORKDIR' in the module"
+      },
+      {
+        "name": "network_access_monitor",
+        "method": "tests/test_outputs.py autouse fixture monkeypatches socket.socket and socket.create_connection to raise; AST scan for network modules",
+        "result": "pass",
+        "evidence": "full suite passes with sockets blocked; solution imports no socket/urllib/http/requests/httpx/ftplib/smtplib"
+      },
+      {
+        "name": "reference_solution_leak_check",
+        "method": "starter stub inspected; empty-submission gate must fail",
+        "result": "pass",
+        "evidence": "starter/app/commerce_tracing.py is a 192-byte NotImplementedError stub (__getattr__ raises); empty submission exits non-zero in scripts/run.sh step 2/7"
+      },
+      {
+        "name": "deterministic_no_clock_random",
+        "method": "AST import scan for time/datetime/random/secrets/uuid; check that every input is passed by the caller",
+        "result": "pass",
+        "evidence": "solution module imports none of them; traceparent/spans/alerts/timestamps all come from parameters; should_sample depends only on trace_id last 8 hex digits"
+      },
+      {
+        "name": "pure_memory_no_files_no_network_no_db",
+        "method": "AST import scan for os/io/pathlib/socket/urllib/http/sqlite3/subprocess and string check for open() in the solution module",
+        "result": "pass",
+        "evidence": "solution module uses in-memory data structures only; task.yaml database: none, network: none; instruction.md section 3 states the same"
+      },
+      {
+        "name": "input_guards_numeric_exactness_and_contract_invariants",
+        "method": "source scan that the bool-is-not-number guard, math.isfinite, fullmatch, ROUND_FLOOR, Decimal(str(target)), self.reason = reason, @dataclass(frozen=True) and all 12 InvalidTraceparent.reason literals exist in the solution module",
+        "result": "pass",
+        "evidence": "all present in solution/app/commerce_tracing.py; re-verified by scripts/validate_structure.py each gate run and exercised by bool/NaN/Inf/trailing-newline/float-floor-trap/exception-precedence/chain-inhibition tests"
+      }
+    ],
+    "notes": "Recorded before delivery; re-verified by scripts/validate_structure.py on every gate run."
+  }
+}

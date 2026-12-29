@@ -1,0 +1,1572 @@
+{
+  "task_id": "17274",
+  "python": "3.12.16",
+  "generated_at": "2026-12-29T02:53:41Z",
+  "elapsed_sec": 46.5,
+  "mutants": 137,
+  "killed": 137,
+  "kill_rate": 1.0,
+  "results": [
+    {
+      "label": "bool_accepted_as_int",
+      "description": "_is_int accepts bool True/False as an integer",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_slo_report_invalid_counts",
+        "test_inhibit_alerts_validation"
+      ]
+    },
+    {
+      "label": "bool_accepted_as_finite",
+      "description": "_is_finite_number accepts bool as a number",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_build_trace_rejects_bad_timestamps",
+        "test_slo_report_invalid_target",
+        "test_burn_alerts_invalid",
+        "test_should_sample_invalid_rate",
+        "test_dedupe_alerts_validation"
+      ]
+    },
+    {
+      "label": "nan_accepted_as_finite",
+      "description": "_is_finite_number skips math.isfinite and accepts NaN/Inf",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_build_trace_rejects_bad_timestamps",
+        "test_slo_report_invalid_target",
+        "test_burn_alerts_invalid",
+        "test_dedupe_alerts_validation"
+      ]
+    },
+    {
+      "label": "hex_uppercase_version",
+      "description": "version regex accepts uppercase hex digits",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_parse_traceparent_rejects_uppercase",
+        "test_format_traceparent_rejects_bad_fields"
+      ]
+    },
+    {
+      "label": "hex_uppercase_trace",
+      "description": "trace_id regex accepts uppercase hex digits",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_parse_traceparent_rejects_uppercase",
+        "test_format_traceparent_rejects_bad_fields",
+        "test_should_sample_invalid_trace_id"
+      ]
+    },
+    {
+      "label": "hex_uppercase_span",
+      "description": "span-id regex accepts uppercase hex digits",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_parse_traceparent_rejects_uppercase",
+        "test_child_traceparent_rejects_bad_span_id"
+      ]
+    },
+    {
+      "label": "hex_match_not_fullmatch",
+      "description": "hex validation uses re.match instead of fullmatch (trailing junk accepted)",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_parse_traceparent_rejects_bad_lengths_and_parts",
+        "test_format_traceparent_rejects_bad_fields",
+        "test_child_traceparent_rejects_bad_span_id",
+        "test_should_sample_invalid_trace_id"
+      ]
+    },
+    {
+      "label": "version_ff_allowed",
+      "description": "version ff is accepted",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_parse_traceparent_rejects_ff_version",
+        "test_invalid_traceparent_attributes",
+        "test_format_traceparent_rejects_bad_fields",
+        "test_child_traceparent_propagates_header_reason"
+      ]
+    },
+    {
+      "label": "zero_trace_allowed",
+      "description": "all-zero trace_id is accepted",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_parse_traceparent_rejects_zero_ids",
+        "test_format_traceparent_rejects_bad_fields"
+      ]
+    },
+    {
+      "label": "zero_parent_allowed",
+      "description": "all-zero parent_id is accepted",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_parse_traceparent_rejects_zero_ids",
+        "test_format_traceparent_rejects_bad_fields"
+      ]
+    },
+    {
+      "label": "flags_not_validated",
+      "description": "flags field validation is skipped",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_parse_traceparent_rejects_uppercase",
+        "test_parse_traceparent_rejects_bad_lengths_and_parts",
+        "test_parse_traceparent_rejects_non_hex",
+        "test_format_traceparent_rejects_bad_fields",
+        "test_format_traceparent_non_str_fields"
+      ]
+    },
+    {
+      "label": "version_reason_swapped",
+      "description": "invalid version reports invalid_trace_id reason",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_parse_traceparent_rejects_uppercase",
+        "test_parse_traceparent_rejects_bad_lengths_and_parts",
+        "test_parse_traceparent_rejects_ff_version",
+        "test_parse_traceparent_rejects_non_hex",
+        "test_invalid_traceparent_attributes",
+        "test_format_traceparent_rejects_bad_fields",
+        "test_format_traceparent_non_str_fields",
+        "test_child_traceparent_propagates_header_reason"
+      ]
+    },
+    {
+      "label": "trace_reason_swapped",
+      "description": "invalid trace_id reports invalid_version reason",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_parse_traceparent_rejects_uppercase",
+        "test_parse_traceparent_rejects_zero_ids",
+        "test_parse_traceparent_rejects_bad_lengths_and_parts",
+        "test_parse_traceparent_rejects_non_hex",
+        "test_format_traceparent_rejects_bad_fields",
+        "test_format_traceparent_non_str_fields"
+      ]
+    },
+    {
+      "label": "parent_reason_swapped",
+      "description": "invalid parent_id reports invalid_flags reason",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_parse_traceparent_rejects_uppercase",
+        "test_parse_traceparent_rejects_zero_ids",
+        "test_parse_traceparent_rejects_bad_lengths_and_parts",
+        "test_parse_traceparent_rejects_non_hex",
+        "test_format_traceparent_rejects_bad_fields",
+        "test_format_traceparent_non_str_fields"
+      ]
+    },
+    {
+      "label": "flags_reason_swapped",
+      "description": "invalid flags report invalid_parent_id reason",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_parse_traceparent_rejects_uppercase",
+        "test_parse_traceparent_rejects_bad_lengths_and_parts",
+        "test_parse_traceparent_rejects_non_hex",
+        "test_format_traceparent_rejects_bad_fields",
+        "test_format_traceparent_non_str_fields"
+      ]
+    },
+    {
+      "label": "not_str_skipped",
+      "description": "parse_traceparent does not reject non-str header",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_parse_traceparent_rejects_empty_and_non_str"
+      ]
+    },
+    {
+      "label": "empty_header_skipped",
+      "description": "parse_traceparent does not special-case the empty header",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_parse_traceparent_rejects_empty_and_non_str"
+      ]
+    },
+    {
+      "label": "whitespace_skipped",
+      "description": "parse_traceparent accepts whitespace in the header",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_parse_traceparent_rejects_whitespace",
+        "test_parse_traceparent_rejects_non_hex"
+      ]
+    },
+    {
+      "label": "too_few_parts_threshold",
+      "description": "too_few_parts check uses < 3 instead of < 4",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_parse_traceparent_rejects_bad_lengths_and_parts"
+      ]
+    },
+    {
+      "label": "version_00_extra_allowed",
+      "description": "version 00 extra segments are accepted",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_parse_traceparent_rejects_version_00_extra_fields",
+        "test_child_traceparent_propagates_header_reason"
+      ]
+    },
+    {
+      "label": "empty_extension_skipped",
+      "description": "empty future-version extension segments are accepted",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_parse_traceparent_rejects_empty_extension"
+      ]
+    },
+    {
+      "label": "empty_extension_any_to_all",
+      "description": "extension emptiness uses all() instead of any()",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_parse_traceparent_rejects_empty_extension"
+      ]
+    },
+    {
+      "label": "sampled_bit_mask",
+      "description": "sampled reads bit 1 (0x02) instead of bit 0 (0x01)",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_parse_traceparent_valid_basic",
+        "test_parse_traceparent_sampled_flag_bits",
+        "test_parse_traceparent_future_version_extensions",
+        "test_child_traceparent_inherits_and_swaps"
+      ]
+    },
+    {
+      "label": "sampled_nonzero_flag",
+      "description": "sampled treats any non-zero flags value as sampled",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_parse_traceparent_sampled_flag_bits"
+      ]
+    },
+    {
+      "label": "format_validation_skipped",
+      "description": "format_traceparent skips field validation",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_format_traceparent_rejects_bad_fields",
+        "test_format_traceparent_non_str_fields"
+      ]
+    },
+    {
+      "label": "format_field_order_swap",
+      "description": "format_traceparent swaps parent_id and flags in the output",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_format_traceparent_roundtrip"
+      ]
+    },
+    {
+      "label": "child_zero_span_allowed",
+      "description": "child_traceparent accepts an all-zero new_span_id",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_child_traceparent_rejects_bad_span_id"
+      ]
+    },
+    {
+      "label": "child_span_validation_skipped",
+      "description": "child_traceparent skips new_span_id validation",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_child_traceparent_rejects_bad_span_id"
+      ]
+    },
+    {
+      "label": "child_sampled_type_skipped",
+      "description": "child_traceparent accepts non-bool sampled values",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_child_traceparent_rejects_bad_sampled"
+      ]
+    },
+    {
+      "label": "child_sampled_bool_as_int",
+      "description": "child_traceparent validates sampled as int (accepts 0/1)",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_child_traceparent_rejects_bad_sampled"
+      ]
+    },
+    {
+      "label": "child_set_bit_inverted",
+      "description": "sampled=True clears bit 0 instead of setting it",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_child_traceparent_inherits_and_swaps",
+        "test_child_traceparent_preserves_other_flag_bits"
+      ]
+    },
+    {
+      "label": "child_clear_bit_inverted",
+      "description": "sampled=False sets bit 0 instead of clearing it",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_child_traceparent_inherits_and_swaps",
+        "test_child_traceparent_preserves_other_flag_bits"
+      ]
+    },
+    {
+      "label": "child_flags_hardcoded_00",
+      "description": "child_traceparent always emits flags 00",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_child_traceparent_inherits_and_swaps",
+        "test_child_traceparent_preserves_other_flag_bits"
+      ]
+    },
+    {
+      "label": "child_inherit_branch_inverted",
+      "description": "child_traceparent enters the flag-rewrite branch only when sampled is None",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_child_traceparent_inherits_and_swaps",
+        "test_child_traceparent_preserves_other_flag_bits",
+        "test_child_traceparent_drops_extension_fields"
+      ]
+    },
+    {
+      "label": "child_version_hardcoded_00",
+      "description": "child_traceparent emits version 00 regardless of the input version",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_child_traceparent_drops_extension_fields"
+      ]
+    },
+    {
+      "label": "child_keeps_parent_id",
+      "description": "child_traceparent keeps the old parent_id instead of new_span_id",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_child_traceparent_inherits_and_swaps",
+        "test_child_traceparent_preserves_other_flag_bits",
+        "test_child_traceparent_drops_extension_fields"
+      ]
+    },
+    {
+      "label": "build_empty_skipped",
+      "description": "build_trace does not raise EmptyTrace for an empty list",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_build_trace_rejects_empty",
+        "test_critical_path_validation_propagates"
+      ]
+    },
+    {
+      "label": "build_non_sequence_allowed",
+      "description": "build_trace skips the list/tuple type check",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_build_trace_rejects_non_sequence"
+      ]
+    },
+    {
+      "label": "build_non_dict_span_allowed",
+      "description": "build_trace skips the per-span dict check",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_build_trace_rejects_non_dict_element"
+      ]
+    },
+    {
+      "label": "build_span_id_strip_removed",
+      "description": "span_id accepts whitespace-only strings",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_build_trace_rejects_bad_span_id"
+      ]
+    },
+    {
+      "label": "build_span_id_type_skipped",
+      "description": "span_id check only rejects None",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_build_trace_rejects_bad_span_id"
+      ]
+    },
+    {
+      "label": "build_timestamp_finite_skipped",
+      "description": "build_trace accepts NaN/Inf/non-numeric timestamps",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_build_trace_rejects_bad_timestamps"
+      ]
+    },
+    {
+      "label": "build_end_timestamp_unchecked",
+      "description": "build_trace validates start_ms but not end_ms",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_build_trace_rejects_bad_timestamps"
+      ]
+    },
+    {
+      "label": "build_zero_duration_rejected",
+      "description": "build_trace rejects end_ms == start_ms (<= instead of <)",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_build_trace_zero_duration_allowed",
+        "test_self_time_leaf_and_zero_overlap"
+      ]
+    },
+    {
+      "label": "build_negative_duration_skipped",
+      "description": "build_trace accepts end_ms < start_ms",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_build_trace_rejects_negative_duration",
+        "test_build_trace_precedence_invalid_before_duplicate"
+      ]
+    },
+    {
+      "label": "build_parent_id_validation_skipped",
+      "description": "build_trace accepts malformed parent_id values",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_build_trace_rejects_bad_parent_id"
+      ]
+    },
+    {
+      "label": "build_parent_whitespace_allowed",
+      "description": "build_trace accepts whitespace-only parent_id",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_build_trace_rejects_bad_parent_id"
+      ]
+    },
+    {
+      "label": "build_duplicate_skipped",
+      "description": "build_trace does not raise DuplicateSpan",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_build_trace_rejects_duplicate_span",
+        "test_build_trace_precedence_invalid_before_duplicate"
+      ]
+    },
+    {
+      "label": "build_orphan_skipped",
+      "description": "build_trace does not raise OrphanSpan",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_build_trace_rejects_orphan",
+        "test_build_trace_precedence_orphan_before_multiroot",
+        "test_critical_path_validation_propagates"
+      ]
+    },
+    {
+      "label": "build_multiroot_threshold",
+      "description": "MultipleRoots requires more than 2 roots",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_build_trace_rejects_multiple_roots",
+        "test_build_trace_rejects_multi_root_with_cycle_as_multiroot"
+      ]
+    },
+    {
+      "label": "build_multiroot_skipped",
+      "description": "build_trace does not raise MultipleRoots",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_build_trace_rejects_multiple_roots",
+        "test_build_trace_rejects_multi_root_with_cycle_as_multiroot"
+      ]
+    },
+    {
+      "label": "build_cycle_detection_skipped",
+      "description": "build_trace ignores cycle members and accepts disconnected cycles",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_build_trace_rejects_disconnected_cycle"
+      ]
+    },
+    {
+      "label": "build_cycle_reports_max_member",
+      "description": "CycleDetected reports the lexicographically largest cycle member",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_build_trace_rejects_cycle_two_nodes",
+        "test_build_trace_rejects_disconnected_cycle"
+      ]
+    },
+    {
+      "label": "build_duration_end_only",
+      "description": "Trace.duration_ms is root.end_ms without subtracting start_ms",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_build_trace_normalizes_int_timestamps_and_missing_parent",
+        "test_build_trace_zero_duration_allowed"
+      ]
+    },
+    {
+      "label": "build_duration_int_cast",
+      "description": "Trace.duration_ms is truncated to int",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_build_trace_valid_graph"
+      ]
+    },
+    {
+      "label": "build_span_not_copied",
+      "description": "build_trace normalizes span dicts in place (no shallow copy)",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_build_trace_does_not_mutate_input"
+      ]
+    },
+    {
+      "label": "build_timestamps_not_float",
+      "description": "build_trace keeps int timestamps unnormalized",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_build_trace_normalizes_int_timestamps_and_missing_parent"
+      ]
+    },
+    {
+      "label": "span_duration_swapped",
+      "description": "_span_duration computes start - end",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_build_trace_valid_graph",
+        "test_build_trace_normalizes_int_timestamps_and_missing_parent",
+        "test_critical_path_main_example",
+        "test_critical_path_compares_child_duration_not_subtree",
+        "test_self_time_by_span_example",
+        "test_self_time_clamped_to_zero",
+        "test_self_time_multiple_children_sum",
+        "test_self_time_leaf_and_zero_overlap"
+      ]
+    },
+    {
+      "label": "children_map_drops_edges",
+      "description": "_children_map records no parent links (every children list is empty)",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_critical_path_main_example",
+        "test_critical_path_tie_lexicographic",
+        "test_critical_path_compares_child_duration_not_subtree",
+        "test_critical_path_deep_chain_and_tie_at_depth",
+        "test_self_time_by_span_example",
+        "test_self_time_clamped_to_zero",
+        "test_self_time_multiple_children_sum"
+      ]
+    },
+    {
+      "label": "critical_path_picks_min_duration",
+      "description": "critical_path picks the shortest child instead of the longest",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_critical_path_main_example",
+        "test_critical_path_compares_child_duration_not_subtree"
+      ]
+    },
+    {
+      "label": "critical_path_tie_reversed",
+      "description": "critical_path breaks duration ties toward the lexicographically largest span_id",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_critical_path_tie_lexicographic"
+      ]
+    },
+    {
+      "label": "critical_path_no_walk",
+      "description": "critical_path returns only the root",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_critical_path_main_example",
+        "test_critical_path_tie_lexicographic",
+        "test_critical_path_compares_child_duration_not_subtree",
+        "test_critical_path_deep_chain_and_tie_at_depth"
+      ]
+    },
+    {
+      "label": "critical_path_returns_trace_spans",
+      "description": "critical_path ignores build_trace validation",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_critical_path_validation_propagates"
+      ]
+    },
+    {
+      "label": "self_time_no_clamp",
+      "description": "self_time_by_span does not clamp negative self time at 0",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_self_time_clamped_to_zero"
+      ]
+    },
+    {
+      "label": "self_time_adds_children",
+      "description": "self_time_by_span adds child durations instead of subtracting",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_self_time_by_span_example",
+        "test_self_time_clamped_to_zero",
+        "test_self_time_multiple_children_sum"
+      ]
+    },
+    {
+      "label": "self_time_first_child_only",
+      "description": "self_time_by_span subtracts only the first direct child",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_self_time_by_span_example",
+        "test_self_time_multiple_children_sum"
+      ]
+    },
+    {
+      "label": "self_time_no_clamp_floor_big",
+      "description": "self_time_by_span clamps to 1.0 instead of 0.0",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_self_time_clamped_to_zero",
+        "test_self_time_leaf_and_zero_overlap"
+      ]
+    },
+    {
+      "label": "slo_negative_bad_allowed",
+      "description": "slo_report accepts negative bad_events",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_slo_report_invalid_counts"
+      ]
+    },
+    {
+      "label": "slo_bad_gt_total_allowed",
+      "description": "slo_report accepts bad_events > total_events",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_slo_report_invalid_counts"
+      ]
+    },
+    {
+      "label": "slo_target_zero_allowed",
+      "description": "slo_report accepts target == 0",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_slo_report_invalid_target"
+      ]
+    },
+    {
+      "label": "slo_target_one_allowed",
+      "description": "slo_report accepts target == 1",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_slo_report_invalid_target"
+      ]
+    },
+    {
+      "label": "slo_target_finite_skipped",
+      "description": "slo_report skips the finite-number check for target",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_slo_report_invalid_target"
+      ]
+    },
+    {
+      "label": "slo_float_floor_artifact",
+      "description": "slo_report floors binary float total*(1-target) instead of exact decimal",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_slo_report_decimal_exact_floor"
+      ]
+    },
+    {
+      "label": "slo_allowed_bad_ceil",
+      "description": "slo_report rounds allowed_bad up instead of floor",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_slo_report_fractional_small_counts",
+        "test_slo_report_all_bad_and_zero_bad"
+      ]
+    },
+    {
+      "label": "slo_within_budget_strict",
+      "description": "within_budget uses < instead of <=",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_slo_report_budget_boundaries",
+        "test_slo_report_decimal_exact_floor",
+        "test_slo_report_all_bad_and_zero_bad"
+      ]
+    },
+    {
+      "label": "slo_burn_divides_by_target",
+      "description": "burn_rate divides by target instead of (1-target)",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_slo_report_basic",
+        "test_slo_report_budget_boundaries",
+        "test_slo_report_decimal_exact_floor",
+        "test_slo_report_fractional_small_counts"
+      ]
+    },
+    {
+      "label": "slo_consumed_pct_no_100",
+      "description": "budget_consumed_pct omits the *100 factor",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_slo_report_basic",
+        "test_slo_report_budget_boundaries",
+        "test_slo_report_decimal_exact_floor",
+        "test_slo_report_fractional_small_counts",
+        "test_slo_report_all_bad_and_zero_bad"
+      ]
+    },
+    {
+      "label": "slo_consumed_div_budget_plus1",
+      "description": "budget_consumed_pct divides by (budget + 1)",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_slo_report_basic",
+        "test_slo_report_budget_boundaries",
+        "test_slo_report_decimal_exact_floor",
+        "test_slo_report_fractional_small_counts",
+        "test_slo_report_all_bad_and_zero_bad"
+      ]
+    },
+    {
+      "label": "slo_zero_total_branch_broken",
+      "description": "the total==0 early return is never taken",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_slo_report_zero_total"
+      ]
+    },
+    {
+      "label": "slo_zero_total_burn_one",
+      "description": "zero-total report has burn_rate 1.0",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_slo_report_zero_total"
+      ]
+    },
+    {
+      "label": "slo_zero_total_within_false",
+      "description": "zero-total report has within_budget False",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_slo_report_zero_total"
+      ]
+    },
+    {
+      "label": "slo_zero_total_allowed_one",
+      "description": "zero-total report has allowed_bad 1",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_slo_report_zero_total"
+      ]
+    },
+    {
+      "label": "slo_default_target_changed",
+      "description": "slo_report default target is 0.9",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_public_api_signatures",
+        "test_slo_report_default_target"
+      ]
+    },
+    {
+      "label": "slo_bad_count_int_skipped",
+      "description": "slo_report accepts bool/float event counts",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_slo_report_invalid_counts"
+      ]
+    },
+    {
+      "label": "burn_const_fast_changed",
+      "description": "BURN_FAST constant is 14.0",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_public_constants_and_exception_hierarchy",
+        "test_public_api_signatures",
+        "test_burn_alerts_boundaries"
+      ]
+    },
+    {
+      "label": "burn_const_slow_changed",
+      "description": "BURN_SLOW constant is 0.5",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_public_constants_and_exception_hierarchy",
+        "test_public_api_signatures",
+        "test_burn_alerts_boundaries"
+      ]
+    },
+    {
+      "label": "burn_page_strict_gt",
+      "description": "page threshold uses > instead of >=",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_burn_alerts_boundaries",
+        "test_burn_alerts_custom_thresholds"
+      ]
+    },
+    {
+      "label": "burn_ticket_strict_gt",
+      "description": "ticket threshold uses > instead of >=",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_burn_alerts_boundaries",
+        "test_burn_alerts_custom_thresholds"
+      ]
+    },
+    {
+      "label": "burn_page_uses_slow",
+      "description": "page threshold compares against slow",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_burn_alerts_boundaries",
+        "test_burn_alerts_custom_thresholds"
+      ]
+    },
+    {
+      "label": "burn_page_label_swapped",
+      "description": "page level returns ticket label",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_burn_alerts_boundaries",
+        "test_burn_alerts_custom_thresholds"
+      ]
+    },
+    {
+      "label": "burn_ticket_label_swapped",
+      "description": "ticket level returns page label",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_burn_alerts_boundaries",
+        "test_burn_alerts_custom_thresholds"
+      ]
+    },
+    {
+      "label": "burn_negative_allowed",
+      "description": "burn_alerts accepts negative burn_rate",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_burn_alerts_invalid"
+      ]
+    },
+    {
+      "label": "burn_fast_lt_slow_allowed",
+      "description": "burn_alerts accepts fast < slow",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_burn_alerts_invalid"
+      ]
+    },
+    {
+      "label": "burn_zero_slow_allowed",
+      "description": "burn_alerts accepts slow <= 0",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_burn_alerts_invalid"
+      ]
+    },
+    {
+      "label": "burn_finite_skipped",
+      "description": "burn_alerts skips finite-number validation",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_burn_alerts_invalid"
+      ]
+    },
+    {
+      "label": "sample_boundary_inclusive",
+      "description": "should_sample uses <= instead of strict <",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_should_sample_boundary_strict",
+        "test_should_sample_rate_extremes_and_error_keep",
+        "test_should_sample_uses_last_eight_hex_only"
+      ]
+    },
+    {
+      "label": "sample_two_pow_31",
+      "description": "sampling divisor is 2**31 instead of 2**32",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_should_sample_boundary_strict",
+        "test_should_sample_uses_last_eight_hex_only",
+        "test_should_sample_deterministic"
+      ]
+    },
+    {
+      "label": "sample_first_eight_hex",
+      "description": "should_sample reads the first 8 hex chars instead of the last 8",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_should_sample_boundary_strict",
+        "test_should_sample_uses_last_eight_hex_only",
+        "test_should_sample_deterministic"
+      ]
+    },
+    {
+      "label": "sample_error_or_keep",
+      "description": "should_sample keeps errors when only keep_errors is true",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_should_sample_boundary_strict",
+        "test_should_sample_rate_extremes_and_error_keep",
+        "test_should_sample_uses_last_eight_hex_only"
+      ]
+    },
+    {
+      "label": "sample_error_ignored",
+      "description": "should_sample never short-circuits on error",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_should_sample_rate_extremes_and_error_keep"
+      ]
+    },
+    {
+      "label": "sample_trace_id_unvalidated",
+      "description": "should_sample does not validate trace_id",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_should_sample_invalid_trace_id"
+      ]
+    },
+    {
+      "label": "sample_rate_zero_rejected",
+      "description": "should_sample rejects rate == 0.0 (strict < 0)",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_should_sample_boundary_strict",
+        "test_should_sample_rate_extremes_and_error_keep"
+      ]
+    },
+    {
+      "label": "sample_rate_one_rejected",
+      "description": "should_sample rejects rate == 1.0 (strict < 1)",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_should_sample_boundary_strict",
+        "test_should_sample_rate_extremes_and_error_keep"
+      ]
+    },
+    {
+      "label": "sample_rate_finite_skipped",
+      "description": "should_sample skips the finite-number check for rate",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_should_sample_invalid_rate"
+      ]
+    },
+    {
+      "label": "sample_comparison_reversed",
+      "description": "should_sample compares value/2**32 > rate",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_should_sample_boundary_strict",
+        "test_should_sample_rate_extremes_and_error_keep",
+        "test_should_sample_uses_last_eight_hex_only",
+        "test_should_sample_deterministic"
+      ]
+    },
+    {
+      "label": "dedupe_window_inclusive",
+      "description": "dedupe suppresses at exactly at - prev == window (<= instead of <)",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_dedupe_alerts_basic_example",
+        "test_dedupe_alerts_window_boundary",
+        "test_dedupe_alerts_uses_last_kept_not_last_seen",
+        "test_dedupe_alerts_stable_tie_same_at_same_fingerprint",
+        "test_dedupe_alerts_empty_and_multiple_fps"
+      ]
+    },
+    {
+      "label": "dedupe_updates_last_on_suppressed",
+      "description": "suppressed alerts still update last_kept",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_dedupe_alerts_basic_example",
+        "test_dedupe_alerts_window_boundary",
+        "test_dedupe_alerts_uses_last_kept_not_last_seen",
+        "test_dedupe_alerts_empty_and_multiple_fps"
+      ]
+    },
+    {
+      "label": "dedupe_sort_by_at_only",
+      "description": "dedupe sorts by at only (loses fingerprint tie-break)",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_dedupe_alerts_sorted_by_at_then_fingerprint"
+      ]
+    },
+    {
+      "label": "dedupe_sort_descending_at",
+      "description": "dedupe sorts at descending",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_dedupe_alerts_basic_example",
+        "test_dedupe_alerts_window_boundary",
+        "test_dedupe_alerts_uses_last_kept_not_last_seen",
+        "test_dedupe_alerts_sorted_by_at_then_fingerprint",
+        "test_dedupe_alerts_returns_original_objects_and_keeps_fp_independent",
+        "test_dedupe_alerts_empty_and_multiple_fps"
+      ]
+    },
+    {
+      "label": "dedupe_sort_fingerprint_desc",
+      "description": "dedupe sorts fingerprint descending on equal at",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_dedupe_alerts_sorted_by_at_then_fingerprint"
+      ]
+    },
+    {
+      "label": "dedupe_sort_removed",
+      "description": "dedupe does not sort alerts at all",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_dedupe_alerts_basic_example",
+        "test_dedupe_alerts_sorted_by_at_then_fingerprint",
+        "test_dedupe_alerts_returns_original_objects_and_keeps_fp_independent"
+      ]
+    },
+    {
+      "label": "dedupe_negative_window_allowed",
+      "description": "dedupe_alerts accepts a negative window",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_dedupe_alerts_validation"
+      ]
+    },
+    {
+      "label": "dedupe_zero_window_rejected",
+      "description": "dedupe_alerts rejects window == 0",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_dedupe_alerts_basic_example",
+        "test_dedupe_alerts_stable_tie_same_at_same_fingerprint",
+        "test_dedupe_alerts_validation"
+      ]
+    },
+    {
+      "label": "dedupe_at_bool_allowed",
+      "description": "dedupe_alerts accepts bool/NaN at values",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_dedupe_alerts_validation"
+      ]
+    },
+    {
+      "label": "dedupe_empty_fingerprint_allowed",
+      "description": "dedupe_alerts accepts empty fingerprint strings",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_dedupe_alerts_validation"
+      ]
+    },
+    {
+      "label": "dedupe_whitespace_fingerprint_allowed",
+      "description": "dedupe_alerts accepts whitespace-only fingerprints",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_dedupe_alerts_validation"
+      ]
+    },
+    {
+      "label": "dedupe_non_list_allowed",
+      "description": "dedupe_alerts skips the list/tuple check",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_dedupe_alerts_validation"
+      ]
+    },
+    {
+      "label": "dedupe_copies_alert",
+      "description": "dedupe_alerts returns copies instead of the original alert objects",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_dedupe_alerts_stable_tie_same_at_same_fingerprint",
+        "test_dedupe_alerts_returns_original_objects_and_keeps_fp_independent"
+      ]
+    },
+    {
+      "label": "dedupe_last_kept_never_updates",
+      "description": "dedupe_alerts never advances last_kept after the first kept alert",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_dedupe_alerts_basic_example",
+        "test_dedupe_alerts_window_boundary",
+        "test_dedupe_alerts_uses_last_kept_not_last_seen",
+        "test_dedupe_alerts_stable_tie_same_at_same_fingerprint",
+        "test_dedupe_alerts_returns_original_objects_and_keeps_fp_independent",
+        "test_dedupe_alerts_empty_and_multiple_fps"
+      ]
+    },
+    {
+      "label": "inhibit_severity_not_strict",
+      "description": "inhibit treats equal severity as higher (>= instead of >)",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_inhibit_alerts_basic_example",
+        "test_inhibit_alerts_requires_strictly_higher_severity"
+      ]
+    },
+    {
+      "label": "inhibit_severity_reversed",
+      "description": "inhibit lets lower severity suppress higher severity",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_inhibit_alerts_basic_example",
+        "test_inhibit_alerts_requires_strictly_higher_severity",
+        "test_inhibit_alerts_empty_selector_matches_any_labels",
+        "test_inhibit_alerts_subset_label_matching",
+        "test_inhibit_alerts_suppressed_source_cannot_inhibit",
+        "test_inhibit_alerts_multiple_rules_any_source",
+        "test_inhibit_alerts_missing_labels_defaults_to_empty"
+      ]
+    },
+    {
+      "label": "inhibit_single_pass",
+      "description": "inhibit removes at most one alert (no fixpoint loop)",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_inhibit_alerts_multiple_rules_any_source"
+      ]
+    },
+    {
+      "label": "inhibit_loop_never_runs",
+      "description": "inhibit never removes any alert",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_inhibit_alerts_basic_example",
+        "test_inhibit_alerts_requires_strictly_higher_severity",
+        "test_inhibit_alerts_empty_selector_matches_any_labels",
+        "test_inhibit_alerts_subset_label_matching",
+        "test_inhibit_alerts_suppressed_source_cannot_inhibit",
+        "test_inhibit_alerts_multiple_rules_any_source",
+        "test_inhibit_alerts_missing_labels_defaults_to_empty"
+      ]
+    },
+    {
+      "label": "inhibit_returns_unsorted",
+      "description": "inhibit returns fingerprints in insertion order instead of sorted",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_inhibit_alerts_basic_example",
+        "test_inhibit_alerts_subset_label_matching",
+        "test_inhibit_alerts_no_rules_returns_sorted_fingerprints"
+      ]
+    },
+    {
+      "label": "inhibit_returns_descending",
+      "description": "inhibit returns fingerprints in descending order",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_inhibit_alerts_basic_example",
+        "test_inhibit_alerts_requires_strictly_higher_severity",
+        "test_inhibit_alerts_empty_selector_matches_any_labels",
+        "test_inhibit_alerts_subset_label_matching",
+        "test_inhibit_alerts_source_selector_must_match",
+        "test_inhibit_alerts_suppressed_source_cannot_inhibit",
+        "test_inhibit_alerts_multiple_rules_any_source",
+        "test_inhibit_alerts_missing_labels_defaults_to_empty",
+        "test_inhibit_alerts_no_rules_returns_sorted_fingerprints"
+      ]
+    },
+    {
+      "label": "inhibit_returns_dicts",
+      "description": "inhibit returns alert dicts instead of fingerprint strings",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_inhibit_alerts_basic_example",
+        "test_inhibit_alerts_requires_strictly_higher_severity",
+        "test_inhibit_alerts_empty_selector_matches_any_labels",
+        "test_inhibit_alerts_subset_label_matching",
+        "test_inhibit_alerts_source_selector_must_match",
+        "test_inhibit_alerts_suppressed_source_cannot_inhibit",
+        "test_inhibit_alerts_multiple_rules_any_source",
+        "test_inhibit_alerts_missing_labels_defaults_to_empty",
+        "test_inhibit_alerts_does_not_mutate_input",
+        "test_inhibit_alerts_no_rules_returns_sorted_fingerprints"
+      ]
+    },
+    {
+      "label": "inhibit_matches_any_selector_key",
+      "description": "_matches uses any() instead of all() over selector keys",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_inhibit_alerts_empty_selector_matches_any_labels",
+        "test_inhibit_alerts_subset_label_matching",
+        "test_inhibit_alerts_missing_labels_defaults_to_empty"
+      ]
+    },
+    {
+      "label": "inhibit_empty_selector_no_match",
+      "description": "an empty selector matches nothing",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_inhibit_alerts_empty_selector_matches_any_labels",
+        "test_inhibit_alerts_missing_labels_defaults_to_empty"
+      ]
+    },
+    {
+      "label": "inhibit_source_selector_ignored",
+      "description": "rule source selector match is ignored",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_inhibit_alerts_empty_selector_matches_any_labels",
+        "test_inhibit_alerts_source_selector_must_match",
+        "test_inhibit_alerts_suppressed_source_cannot_inhibit",
+        "test_inhibit_alerts_missing_labels_defaults_to_empty"
+      ]
+    },
+    {
+      "label": "inhibit_target_selector_ignored",
+      "description": "rule target selector match is ignored",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_inhibit_alerts_basic_example",
+        "test_inhibit_alerts_empty_selector_matches_any_labels",
+        "test_inhibit_alerts_subset_label_matching",
+        "test_inhibit_alerts_source_selector_must_match",
+        "test_inhibit_alerts_suppressed_source_cannot_inhibit",
+        "test_inhibit_alerts_multiple_rules_any_source"
+      ]
+    },
+    {
+      "label": "inhibit_duplicate_fingerprint_allowed",
+      "description": "inhibit_alerts accepts duplicate fingerprints",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_inhibit_alerts_validation"
+      ]
+    },
+    {
+      "label": "inhibit_severity_bool_allowed",
+      "description": "inhibit_alerts accepts bool severity",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_inhibit_alerts_validation"
+      ]
+    },
+    {
+      "label": "inhibit_severity_missing_only",
+      "description": "inhibit_alerts only rejects a missing severity (not float/str)",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_inhibit_alerts_validation"
+      ]
+    },
+    {
+      "label": "inhibit_labels_type_skipped",
+      "description": "inhibit_alerts skips the labels dict check",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_inhibit_alerts_validation"
+      ]
+    },
+    {
+      "label": "inhibit_rules_target_check_skipped",
+      "description": "rule validation only checks source (missing target accepted)",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_inhibit_alerts_validation"
+      ]
+    },
+    {
+      "label": "inhibit_rules_list_check_skipped",
+      "description": "rule list type check is skipped",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_inhibit_alerts_validation"
+      ]
+    },
+    {
+      "label": "inhibit_alert_fp_strip_removed",
+      "description": "inhibit_alerts accepts whitespace-only fingerprint",
+      "module": "app/commerce_tracing.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_inhibit_alerts_validation"
+      ]
+    }
+  ]
+}

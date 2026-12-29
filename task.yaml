@@ -1,0 +1,26 @@
+id: 17274
+name: "电商交易链路追踪与告警可观测性：W3C traceparent、Span 树与关键路径、SLO 错误预算、确定性采样与告警去重抑制"
+version: "1.0"
+format: harbor
+difficulty: expert
+task_type: "可观测性建设"
+domain: "电商交易"
+horizon: ultra-long-horizon
+estimated_hours: 18
+timeout_hours: 72
+language: zh-CN
+runtime:
+  python: "3.12"
+  database: none
+  network: none
+  packages: [pytest, ruff, mypy, PyYAML]
+instruction: instruction.md
+milestones: milestones.json
+solution: solution/solve.sh
+tests: tests/test_outputs.py
+entrypoint: scripts/run.sh
+grading:
+  reference_must_pass: true
+  empty_must_fail: true
+  min_kill_rate: 1.0
+tags: [harbor, observability, ecommerce, tracing, slo, sampling, alerting, ultra-long-horizon, verification]

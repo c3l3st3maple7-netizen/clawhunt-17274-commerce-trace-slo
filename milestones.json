@@ -1,0 +1,111 @@
+{
+  "task_id": "17274",
+  "title": "电商交易链路追踪与告警可观测性：W3C traceparent、Span 树与关键路径、SLO 错误预算、确定性采样与告警去重抑制",
+  "estimate_hours": 18,
+  "milestones": [
+    {
+      "id": "M1",
+      "name": "环境与规格骨架",
+      "depends_on": [],
+      "checkpoint": "Python ≥ 3.12、任务包文件齐全；task.yaml / instruction.md / validate_structure.py 通过；app.commerce_tracing 可导入且 2 常量、7 异常、1 冻结 dataclass、11 函数齐全",
+      "check": "python3 environment/check_env.py && python3 scripts/validate_structure.py",
+      "est_minutes": 90
+    },
+    {
+      "id": "M2",
+      "name": "traceparent 解析与传播",
+      "depends_on": [
+        "M1"
+      ],
+      "checkpoint": "合法解析 5 键与 sampled 位、future version 扩展段、00 版本恰 4 段、12 个 reason 词表、大写/全零/长度错/ff/空白/尾随换行(non-fullmatch) 拒绝、format 字段校验、child 继承与 sampled 覆写及高位保留",
+      "check": "python3 -m pytest tests/test_outputs.py -k 'traceparent or parse or child or format' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M3",
+      "name": "Span 树校验与关键路径",
+      "depends_on": [
+        "M2"
+      ],
+      "checkpoint": "空输入 EmptyTrace；bool/NaN/Inf 时间戳与 end<start 的 InvalidSpan；重复 DuplicateSpan；孤儿 OrphanSpan；多根 MultipleRoots；自环/双环/断连环 CycleDetected；异常优先级；输入不被修改；关键路径并列取字典序；self_time 下限 0",
+      "check": "python3 -m pytest tests/test_outputs.py -k 'build_trace or critical or self_time or span' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M4",
+      "name": "SLO 错误预算与燃烧告警",
+      "depends_on": [
+        "M1"
+      ],
+      "checkpoint": "Decimal 精确 error_budget / allowed_bad（target=0.9 total=1000 → 100）、within_budget 边界、total=0、bool/NaN/Inf/越界 ValueError；burn_alerts >=14.4 page、>=1.0 ticket、等号边界与非法阈值",
+      "check": "python3 -m pytest tests/test_outputs.py -k 'slo or budget or burn' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M5",
+      "name": "确定性采样与告警去重抑制",
+      "depends_on": [
+        "M2",
+        "M4"
+      ],
+      "checkpoint": "末 8 位严格小于边界、rate 0/1、error 必采、非法 trace_id/rate 拒绝；dedupe (at,fingerprint) 稳定排序、以最后保留为参照、窗口严格小于、window=0 全保留；inhibit 严格大于 severity、空选择器、子集匹配、被抑制者不再抑制他人、fingerprint 升序",
+      "check": "python3 -m pytest tests/test_outputs.py -k 'sample or dedupe or inhibit' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M6",
+      "name": "判分测试、变异、审计与文档",
+      "depends_on": [
+        "M3",
+        "M5"
+      ],
+      "checkpoint": "空提交失败、参考解全量通过、80+ 语义变异体全部被杀（kill_rate 1.0）、ruff/mypy 0、模型试做与反作弊审计 completed/passed、遥测 6 行 × 8 字段、结构校验 ok:true",
+      "check": "sh scripts/run.sh",
+      "est_minutes": 150
+    }
+  ],
+  "edges": [
+    {
+      "from": "M1",
+      "to": "M2"
+    },
+    {
+      "from": "M1",
+      "to": "M4"
+    },
+    {
+      "from": "M2",
+      "to": "M3"
+    },
+    {
+      "from": "M2",
+      "to": "M5"
+    },
+    {
+      "from": "M4",
+      "to": "M5"
+    },
+    {
+      "from": "M3",
+      "to": "M6"
+    },
+    {
+      "from": "M5",
+      "to": "M6"
+    }
+  ],
+  "telemetry": {
+    "fields": [
+      "milestone_id",
+      "timestamp",
+      "started_at",
+      "finished_at",
+      "wait_ms",
+      "tokens_in",
+      "tokens_out",
+      "agent_turns"
+    ],
+    "log_path": "docs/run-telemetry.jsonl",
+    "note": "每个里程碑记录开始/结束时间戳、等待时长(wait_ms)与 token 用量；缺失任一字段检查点判失败。"
+  }
+}
